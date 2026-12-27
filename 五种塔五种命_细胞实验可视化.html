@@ -18,14 +18,14 @@ h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:34px;letter-spaci
 h1 em{font-style:normal;color:var(--gold)}
 .sub{color:var(--dim);font-size:14px;margin-top:10px;line-height:1.8}
 .rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:22px 0 26px;opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 12px 12px;position:relative;overflow:hidden}
 .card.win{border-color:rgba(79,209,165,.55);box-shadow:0 0 0 1px rgba(79,209,165,.15),0 0 40px rgba(79,209,165,.07) inset}
 .tag{font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
 .name{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;margin:6px 0 2px}
 .verd{font-size:12px;margin-bottom:8px}
 .verd.dead{color:#c26b6b}.verd.cold{color:#6f8bb0}.verd.win{color:var(--alive)}
-canvas{display:block;width:100%;height:300px}
+canvas{display:block;width:100%;height:330px}
 .meta{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.7;border-top:1px solid var(--line);padding-top:8px}
 .meta b{color:var(--ink);font-weight:500;font-size:15px}
 .meta .hi{color:var(--gold)}
@@ -39,7 +39,7 @@ footer b{color:var(--ink)}
 </head>
 <body>
 <div class="wrap">
-  <h1>同一个引擎，<em>五种塔</em>，五种命</h1>
+  <h1>同一个引擎，<em>六座塔</em>，六种命</h1>
   <div class="sub">E0018–E0023 · 5 层立体阶梯塔 · 每拍 500 万＝1 万年 / 组 · 500 年定型，此后 9,500 年不再漂移<br>
   点＝人。蓝＝本地出身，<span style="color:var(--gold)">金＝从下面爬上来的外来者</span>。层宽＝该层人口占比。<br>
   顶端 L0＝塔尖，底端 L4＝塔基。</div>
@@ -48,29 +48,32 @@ footer b{color:var(--ink)}
   <div class="legend"><span><i class="dot d1"></i>本地出身</span><span><i class="dot d2"></i>外来（由下而上）</span><span>▲ 金色越密＝门越开</span></div>
   <footer>
     <b>结论一：</b>位置一旦标价，门就焊死——顶层外来者 3.73%（免费）→ <b>0.06%</b>（标价 1000‰），只差一个价格参数。<br>
-    <b>结论二：</b>免费但无限量，塔被抽空——L4 归零，底座消失。<br>
-    <b>结论三：</b>只有「免费＋限量名额＋超容淘汰」三件同时在，才有既活又稳的塔：外来者 <b class="hi" style="color:var(--gold)">6.92%</b>、底座保住 24.3%、人口 15,079。<br>
-    <b>这不是设计出来的，是 23 组实验里唯一同时满足全部判据的那一格。</b>
+    <b>结论二：</b>免费但无限量，塔被抽空——L4 归零，底座消失；免费但无任期（Q3），底座同样归零。<br>
+    <b>结论三：</b>只有「免费＋限量名额＋超容淘汰」三件同时在，才有活着的塔：名额 2 → 外来 <b style="color:var(--gold)">6.92%</b>、底座 24.3%；名额 3 → <b style="color:var(--gold)">8.57%</b>、五层最匀。<br>
+    <b>结论四：</b>名额再放一格（4），塔立刻变沙漏——中间被掏空、人口崩 48%。<b>活的窗口只有两格宽。</b>
   </footer>
 </div>
 
 <script>
 const TOWERS = [
   {tag:"E0022 · S2", name:"标价塔", verd:"门焊死", cls:"dead",
-   n:16140, share:[10.2,16.0,21.2,26.8,25.7], foreign:[0,0,0,0,0.06], top:"0.06%",
-   note:"位价＝一层人全部身家。<br>又肥又死的标准金字塔——最像今天。"},
+   n:16140, share:[10.2,16.0,21.2,26.8,25.7], foreign:[0.06,0,0,0,0], top:"0.06%",
+   note:"位价＝一层人全部身家。<br>又肥又死——最像今天。"},
   {tag:"E0022 · S0", name:"免费空心塔", verd:"底座消失", cls:"dead",
-   n:8250, share:[20.1,35.5,24.8,19.6,0], foreign:[0,0,0,0,3.73], top:"3.73%",
-   note:"白给通道：底层被抽干。<br>活着，但没有塔顶可站。"},
-  {tag:"E0023 · Q3", name:"限量无淘汰", verd:"底座空", cls:"cold",
-   n:11662, share:[14.5,21.7,27.1,36.7,0], foreign:[0,0,0,0,6.34], top:"6.34%",
-   note:"有活性，无代价。<br>位置坐死，最上两层挤爆。"},
-  {tag:"E0023 · Q2", name:"宽名额", verd:"倒塔", cls:"dead",
-   n:6163, share:[29.4,35.7,12.3,13.7,8.7], foreign:[0,0,0,0,12.34], top:"12.34%",
-   note:"名额一放宽，活性冲上 12%——<br>代价是人口崩 61%，塔倒过来。"},
-  {tag:"E0023 · Q1", name:"限量＋淘汰", verd:"好结局", cls:"win",
-   n:15079, share:[10.9,17.6,21.4,25.8,24.3], foreign:[0,0,0,0,6.92], top:"6.92%",
-   note:"① 免费 ② 每层每年 2 个名额<br>③ 超容者下沉一层。<br>活＋稳，唯一全过的一组。"}
+   n:8250, share:[20.1,35.5,24.8,19.6,0], foreign:[3.73,0,0,0,0], top:"3.73%",
+   note:"白给通道，底层被抽干。<br>活着，但没有塔基。"},
+  {tag:"E0023 · Q3", name:"限量·无淘汰", verd:"底座空", cls:"cold",
+   n:11662, share:[14.5,21.7,27.1,36.7,0], foreign:[6.34,0,0,0,0], top:"6.34%",
+   note:"有活性，无任期。<br>位置坐死，底座归零。"},
+  {tag:"E0023 · Q1", name:"名额 2", verd:"好结局", cls:"win",
+   n:15079, share:[10.9,17.6,21.4,25.8,24.3], foreign:[6.92,0,0,0,0], top:"6.92%",
+   note:"免费＋每层每年 2 名额<br>＋超容下沉。活且稳。"},
+  {tag:"E0023 · Q5", name:"名额 3 · 最优", verd:"最活", cls:"win",
+   n:14248, share:[11.8,18.2,22.7,23.9,23.3], foreign:[8.57,0,0,0,0], top:"8.57%",
+   note:"五层占比极差 12.1 点，史上最匀<br>（Q1 为 14.9）。活性 8.57%。"},
+  {tag:"E0023 · Q6", name:"名额 4", verd:"沙漏·塌", cls:"dead",
+   n:7398, share:[23.7,35.1,22.4,9.7,9.1], foreign:[11.63,0,0,0,0], top:"11.63%",
+   note:"活性冲到 11.63%，<br>中间被掏空，人口崩 48%。"}
 ];
 
 const SPLIT = 0.36; // 每层可见高度比
