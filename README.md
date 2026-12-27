@@ -66,7 +66,9 @@ Each stage has: a source file, a compiled binary, a full event log (~900k–3M l
 
 ## 4. What we found
 
-### 4.1 A table can double a population — and quadruple hunger
+**Read `REGULARITY_SWEEP.md` alongside this section.** Every number here was originally produced at one land setting. We have since re-run the five configurations at three land ceilings, and two of the claims below were demoted by our own data. They are left in place, marked.
+
+### 4.1 A table can double a population — but only where land is scarce
 
 Stage 9. Identical parameters (`unit=20, birth_thr=30, birth=120‰, land=12,000`), 10,000 years each. Only the allocation table changed.
 
@@ -76,13 +78,17 @@ Stage 9. Identical parameters (`unit=20, birth_thr=30, birth=120‰, land=12,000
 | even share (proportional to need) | 3,656 | 7.7 M | 34 |
 | children first (elders take leftovers) | 6,000 (hard cap) | 19.4 M | 35 |
 
-**The table is the largest single lever we have found.** +18.8% for even share, +94.9% for children-first. Nothing else in nine stages moves population by more than a few percent.
+At this land ceiling the table is the largest lever in the model: +18.8% for even share, +94.9% for children-first. **We then ran the same three tables at land 20,000 and 30,000, and the lever disappears** — +14.6% and +14.9% at 20,000, and all three tables land on the 6,000 cap at 30,000.
 
-### 4.2 When population is capped, allocation changes the amount, not the shape
+So the honest statement is narrower and more useful than the one we first published: **allocation decides who eats when food is scarce. Where food is not scarce, the table is an inert key.** Full fifteen-run table in `REGULARITY_SWEEP.md`.
 
-Children-first quadruples hunger events — but the share of people over 60 moves only from 20.1% to 21.0%. Every slot freed by an elder dying is refilled by a newborn within a year.
+### 4.2 The table changes the amount under the cap, not the shape — and that part survives
+
+Children-first quadruples hunger events at land 12,000 — but the share of people over 60 moves only from 19.1% to 20.0%. Every slot freed by an elder dying is refilled by a newborn within a year.
 
 This is the most counter-intuitive result in the project: **you can starve the old four times harder and their proportion barely budges.** Population structure is set by the ceiling; the table only decides how many people live under it.
+
+The same comparison at land 30,000 gives 22.6% → 23.0% while the hunger ratio drops to 0.82×. So the *shape* invariance is a regularity — it holds at every land setting we tried — while the *magnitude* of the starvation penalty is contingent on scarcity. Twice in one sweep, our own numbers demoted our own sentence.
 
 ### 4.3 Luck and doom are zero-sum
 
@@ -125,6 +131,8 @@ Stage 8: passing a larger share of a parent's estate to the child (the "elite ex
 3. **We made doom lethal on contact.** 112 people, 112 hits, 7 generations, extinction. A sampling event was coded as a verdict — the same error class as "infants die first", which turned out to be a queue-position artifact rather than sacrifice.
 4. **We let ability drift upward with no cost.** Every group converged to the 1,600 ceiling, i.e. diversity collapsed to a single value.
 5. **We changed who is guaranteed food while trying to change who eats first.** Two different rights, one edit. Population jumped 4,395 → 6,000 on identical parameters. If you build on this, keep those two separate.
+
+6. We quoted hunger **events** as if they were verdicts. At land 20,000, the children-first table records 8.3 million hunger events and ten hunger deaths; at land 12,000, the same table records 503,674 deaths. An event is a sample, a death is a sentence. Same error as the lethal doom ball, in accounting form.
 
 Every one of these is a mistake we would have repeated if we had only written down the conclusions.
 
