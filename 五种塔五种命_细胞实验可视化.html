@@ -52,6 +52,12 @@
   .big b.red{color:#ff5f6d} .big b.gold{color:#e8c67a}
   .big span{display:block;margin-top:5px;font-size:13px;color:var(--txt);line-height:1.5}
   .big i{display:block;margin-top:9px;font-size:12px;color:var(--dim);font-style:normal;line-height:1.65}
+  .vs{margin-top:12px}
+  .vrow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--dim)}
+  .vrow i{width:56px;font-style:normal;flex:none}
+  .vtr{flex:1;height:12px;background:#111a22;border-radius:6px;overflow:hidden}
+  .vfl{height:100%;border-radius:6px}
+  .vrow b{width:52px;text-align:right;color:var(--txt);font-variant-numeric:tabular-nums;flex:none}
 
   .foot{margin-top:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
   @media(max-width:760px){.foot{grid-template-columns:1fr}}
@@ -94,6 +100,39 @@
     </div>
     <p class="t" style="margin:14px 0 0">对照：名额收到 1 → 登顶 0.45%、在 L1 只停留 14 年（人根本进不来）；名额放到 5 → 登顶 0.39%、塔顶"底座出身"直接归零，人口崩到 6,237。
     <b>名额调大不是让路更宽，是把中间掏空。</b></p>
+  </div>
+
+  <div class="three" style="margin-top:18px">
+    <h2>第二组：能力不是钥匙，位置是</h2>
+    <p class="t">同一套最优配置，只改三件事——能力能不能遗传、能力要不要付费、有没有波动。七组跑完，三个问题都有数了。</p>
+    <div class="grid3">
+      <div class="big">
+        <span style="margin-top:0">问：能力强的人更容易登顶吗</span>
+        <div class="vs">
+          <div class="vrow"><i>父代最弱</i><div class="vtr"><div class="vfl" style="width:91.7%;background:#4aa8ff"></div></div><b>11.1%</b></div>
+          <div class="vrow"><i>父代最强</i><div class="vtr"><div class="vfl" style="width:100%;background:#4aa8ff"></div></div><b>12.1%</b></div>
+        </div>
+        <i>两根条几乎一样长。能力从最弱到最强，只多 1 个百分点。</i>
+      </div>
+      <div class="big">
+        <span style="margin-top:0">问：生在哪儿重要吗</span>
+        <div class="vs">
+          <div class="vrow"><i>生底层</i><div class="vtr"><div class="vfl" style="width:0.74%;background:#ff5f6d"></div></div><b>0.46%</b></div>
+          <div class="vrow"><i>生塔顶</i><div class="vtr"><div class="vfl" style="width:100%;background:#25e0a0"></div></div><b>62%</b></div>
+        </div>
+        <i>差 135 倍。这一根条才是分层的真正原因。</i>
+      </div>
+      <div class="big">
+        <span style="margin-top:0">问：努力能改变吗</span>
+        <div class="vs">
+          <div class="vrow"><i>没有波动</i><div class="vtr"><div class="vfl" style="width:0%;background:#e8c67a"></div></div><b>0.00%</b></div>
+          <div class="vrow"><i>有波动</i><div class="vtr"><div class="vfl" style="width:100%;background:#e8c67a"></div></div><b>0.46%</b></div>
+        </div>
+        <i>波动一关，登顶率精确归零、换层率 0.0% —— 不是变慢，是关死。</i>
+      </div>
+    </div>
+    <p class="t" style="margin:14px 0 0">另外三组是边界：<b>能力只升不降</b> → 全员顶格、底座归零（人口 4,764）；<b>能力加一点维持费</b> → 换层 0.0%、登顶 0.01%（完全固化）；<b>能力费再加一倍</b> → 全灭（峰值 221 人）。
+    <b>能力越"值钱"，系统越静止；能力完全免费，底座直接消失。</b></p>
   </div>
 
   <div class="foot">
