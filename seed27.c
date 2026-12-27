@@ -126,7 +126,8 @@ static int      g_alpha = 1000;   /* 能力遗传回归：子代 = alpha*父 + (
 static int      g_driftdn = 0;
 static int      g_jump = 0;       /* 跨级通道：每次上迁先抽签，‰ 概率改为跨两层 */
 static long     g_jump_ok = 0;    /* 实际跨级成功次数 */
-static int      g_jtol = 0;       /* 跨级补缴：跨级者把存粮 jtol‰ 付给被跳过的那一层（保过渡层） */
+static int      g_jtol = 0;
+static long long g_rs = 0;        /* 轨迹号：0=原轨迹，n>0 换一个随机起点（多 seed 复现） */       /* 跨级补缴：跨级者把存粮 jtol‰ 付给被跳过的那一层（保过渡层） */
 static int      g_c1    = 0;      /* 能力维持代价（单位/年，按 (gq/1600)^2 计） */
 static int      g_pp    = 1000;   /* 产出弹性：产出 = unit*(gq/1000)^(pp/1000) */
 static int      g_jit   = 0;      /* 初代能力抖动幅度（±） */
@@ -247,6 +248,7 @@ int main(int argc, char** argv){
     if(argc > 35) g_driftdn= atoi(argv[35]);
     if(argc > 36) g_jump = atoi(argv[36]);
     if(argc > 37) g_jtol = atoi(argv[37]);
+    if(argc > 38){ g_rs = atoll(argv[38]); if(g_rs > 0) rng_s = 0x123456789abcdefULL + (uint64_t)g_rs*0x9E3779B97F4A7C15ULL; }
     if(g_alpha < 0) g_alpha = 0; if(g_alpha > 1000) g_alpha = 1000;
     if(g_RN < 1) g_RN = 1; if(g_RN > 4) g_RN = 4;
     if(g_samp < 1) g_samp = 1;
