@@ -38,6 +38,23 @@ Priority order is deliberate. Items 1 and 2 contaminate everything above them: w
 
 **Pass:** the age pyramid still emerges without tuning, and you can say which features of the pyramid changed and by roughly how much.
 
+**And a bigger hole sits behind it — there is no mortality dial.** The model has a fertility dial (`birth_permille`) and no way to reduce death. We tried the only available version of "modern demography": lower fertility alone.
+
+| run (land 30,000, dist 1) | end pop | mean age | outcome |
+|---|---|---|---|
+| birth 120‰ (baseline) | 6,000 | 39 | stable |
+| birth 90‰ | 6,000 | 38 | stable, one year older |
+| birth 60‰ | 0 (peak 13) | — | **extinct** |
+| birth 30‰ | 0 (peak 6) | — | **extinct** |
+| unit 28, birth 60‰ | 0 (peak 13) | — | extinct |
+| unit 34, birth 60‰ | 0 (peak 13) | — | extinct |
+
+Raising per-capita output does not rescue it — the failure is not hunger, it is that birth events can no longer outrun deaths. So **fertility cannot be lowered in this model without extinction**, and the population therefore cannot age.
+
+This matters for one of our own claims. Individual lifespan in this model is *not* capped at thirty-something: integrating the hazard curve gives a median of **78.2 years**, 84.3% surviving to 60, 44.6% to 80, 1.0% to 100. The mean age of 34–39 is a **structure**, not a lifespan: heavy births, thin old cohorts, 23.6% over 60.
+
+Real demographic transition ran mortality down first (nutrition, infant survival, medicine) and only then fertility. Our model only has step two, so it can never reach an old population. **The missing piece is not the number 100. It is the first stage of the transition.** Anyone who adds a mortality dial — infant survival, a nutrition term, anything that reduces hazard before fertility falls — gets to run the sequence we cannot.
+
 ---
 
 ## 4. Reproduction is still single-parent
