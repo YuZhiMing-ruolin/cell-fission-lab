@@ -139,6 +139,8 @@ Every one of these is a mistake we would have repeated if we had only written do
 - **Reproducibility is not yet real.** `t_real` (wall-clock microseconds) still sits inside the hash chain, so two runs with identical numbers produce different chain tails. The chain proves "not tampered with", not "reproducible".
 - **Judgement 4 (does it generate its own rules?) is untouched.** The model cannot say anything about itself. It is alive in the sense of having births, deaths and structure — not in the sense of having a self-description.
 
+That list above is the short version. **`OPEN_PROBLEMS.md` is the working version**: nine items, each with current state, what blocks it, and a pass condition you can check. Items 1 (ability has no cost) and 2 (nobody has separated regularities from coincidences) contaminate every other result in this repository.
+
 ---
 
 ## 7. How to participate
