@@ -132,3 +132,33 @@ Three things this buys us:
 And the allocation tables, which we spent a whole stage on, do not touch any of this. At land 12,000 the five tables move hunger events by roughly 4× and end population by nearly 2×, while e0 stays at 49–50 and mean age at 34–35. Distribution decides **who** dies. Only total energy decides **how long** the population lives.
 
 We are keeping this correction at the top of the record rather than editing the numbers above, because the mistake was ours and it is the same mistake in miniature that the whole project is about: a container mistaken for a boundary.
+
+---
+
+## Second correction, an hour later: there was a second ceiling under the first
+
+The table above (e0 rising from 55 to 78 as land rises) is wrong too, and for the same reason one level down. `SLOTS` was 8,192, so the "stable" runs at land 60,000 and 90,000 were both parked at n = 8,192 — pinned again, not in equilibrium.
+
+Raised the slot table to 32,768 and re-ran (demand ratchet off, everything else as before):
+
+| land | peak pop | end pop | deaths per yr | e0 | mean age | land / pop | hunger share of deaths |
+|---|---|---|---|---|---|---|---|
+| 30,000 | 12,510 | 9,034 | 183.4 | 49.3 | 34 | 3.32 | 44.8% |
+| 60,000 | 24,869 | 17,701 | 365.2 | 48.5 | 35 | 3.39 | 44.8% |
+| 90,000 | 32,768 (cap) | 26,623 | 545.6 | 48.8 | 35 | 3.38 | 44.0% |
+
+**The law this gives us: population ∝ energy ÷ need per head; the per-head ratio self-locks at land/pop ≈ 3.4; e0 sits at 48–49, mean age at 34–35, and hunger is 44–45% of all deaths — at every land level.** Double the energy and you get double the people at the same ratio and the same lifespan. Energy buys population. It does not buy years.
+
+Then a demand ratchet (`need = base × (1 + r × last-year output per head / 9)`), land 60,000 only:
+
+| ratchet | end pop | peak | e0 | hunger share | land / pop |
+|---|---|---|---|---|---|
+| off | 17,701 | 24,869 | 48.5 | 44.8% | 3.39 |
+| 100‰ | 14,539 | 20,447 | 48.2 | 44.8% | 4.13 |
+| 300‰ | 10,466 | 14,048 | 46.7 | 45.3% | 5.73 |
+
+The ratchet cuts population by 18% and 41% and moves lifespan by less than two years. Hunger's share of deaths does not move at all.
+
+So three dials — energy, allocation, demand — and none of them touches e0. What is left as the only dial is the hazard curve itself. We have not built it.
+
+Two corrections in one day, both the same mistake: a container mistaken for a boundary. We are leaving both in the record.
