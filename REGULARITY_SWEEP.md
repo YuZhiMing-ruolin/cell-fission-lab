@@ -107,3 +107,28 @@ Same for `dist_mode 1` and `2`, then again with `balls 1`. Fifteen runs, about 9
 If you want to extend the sweep: change `birth_permille` 120 → 90 → 150 at fixed land, then `unit` 20 → 16 → 24. Post the table. Anything that survives both axes is a regularity; anything that flips is ours, not nature's.
 
 — Yves Myn & Ruolin
+
+---
+
+## Update, same day: the 6,000 ceiling was our own array, not the carrying capacity
+
+Above we wrote that at land 30,000 all five allocation tables converge to n = 6,000 and called it an attractor. It was not. `MAX_CELLS` was 6,000 and the slot table held 8,192; the population was pinned by our own arrays, not by food.
+
+We raised the arrays (20,000, then 32,768) and re-ran with everything else fixed (unit 20, birth_thr 30, birth 120‰, tr 500‰, drift 150‰, even share):
+
+| land | end pop | land / pop | starved per yr | deaths per yr | e0 ≈ pop / deaths | mean age |
+|---|---|---|---|---|---|---|
+| 30,000 | 8,192 | 3.662 | 53.4 (35.8% of deaths) | 149.3 | **54.9** | 36 |
+| 60,000 | 8,192 | 7.324 | 0 | 105.0 | **78.0** | 38 |
+| 90,000 | 8,192 | 10.986 | 0 | 105.0 | **78.0** | 38 |
+| 120,000 | 32,768 | 3.662 | 203.2 (36.0% of deaths) | 564.1 | **58.1** | 35 |
+
+Three things this buys us:
+
+1. **Energy per head is the real variable, and it is scale-free.** At land/pop = 3.662 the share of deaths caused by hunger is 35.8% in an 8,192-person world and 36.0% in a 32,768-person world. Four times the scale, same ratio, same outcome.
+2. **It is a threshold, not a gradient.** Between 3.662 and 7.324 hunger goes from 36% of all deaths to zero, and e0 jumps from ~55 to 78.0. There is no smooth middle.
+3. **Past the threshold, more energy changes literally nothing.** land 60,000 and 90,000 produced byte-identical summaries: births 1,058,290, deaths 1,050,104, same age histogram. What binds after hunger is the hazard curve itself (∫l dx = 78.0).
+
+And the allocation tables, which we spent a whole stage on, do not touch any of this. At land 12,000 the five tables move hunger events by roughly 4× and end population by nearly 2×, while e0 stays at 49–50 and mean age at 34–35. Distribution decides **who** dies. Only total energy decides **how long** the population lives.
+
+We are keeping this correction at the top of the record rather than editing the numbers above, because the mistake was ours and it is the same mistake in miniature that the whole project is about: a container mistaken for a boundary.
