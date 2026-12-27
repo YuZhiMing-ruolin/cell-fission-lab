@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五种塔，五种命 — 细胞裂变实验 E0018–E0023</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#08090c; --panel:#0f1218; --line:#1c212b; --ink:#e8e4da; --dim:#7d8899;
+  --gold:#d9b25f; --cold:#3d5f8a; --alive:#4fd1a5; --dead:#8a3f3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 50% -10%,#14181f 0%,#08090c 60%);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;padding:28px 20px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:34px;letter-spacing:.06em;line-height:1.25}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--dim);font-size:14px;margin-top:10px;line-height:1.8}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:22px 0 26px;opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 12px 12px;position:relative;overflow:hidden}
+.card.win{border-color:rgba(79,209,165,.55);box-shadow:0 0 0 1px rgba(79,209,165,.15),0 0 40px rgba(79,209,165,.07) inset}
+.tag{font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.name{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;margin:6px 0 2px}
+.verd{font-size:12px;margin-bottom:8px}
+.verd.dead{color:#c26b6b}.verd.cold{color:#6f8bb0}.verd.win{color:var(--alive)}
+canvas{display:block;width:100%;height:300px}
+.meta{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.7;border-top:1px solid var(--line);padding-top:8px}
+.meta b{color:var(--ink);font-weight:500;font-size:15px}
+.meta .hi{color:var(--gold)}
+.legend{display:flex;gap:18px;align-items:center;font-size:12px;color:var(--dim);margin:26px 0 0}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.d1{background:#5f83b3}.d2{background:var(--gold)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--dim);font-size:12.5px;line-height:1.9}
+footer b{color:var(--ink)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>同一个引擎，<em>五种塔</em>，五种命</h1>
+  <div class="sub">E0018–E0023 · 5 层立体阶梯塔 · 每拍 500 万＝1 万年 / 组 · 500 年定型，此后 9,500 年不再漂移<br>
+  点＝人。蓝＝本地出身，<span style="color:var(--gold)">金＝从下面爬上来的外来者</span>。层宽＝该层人口占比。<br>
+  顶端 L0＝塔尖，底端 L4＝塔基。</div>
+  <div class="rule"></div>
+  <div class="grid" id="grid"></div>
+  <div class="legend"><span><i class="dot d1"></i>本地出身</span><span><i class="dot d2"></i>外来（由下而上）</span><span>▲ 金色越密＝门越开</span></div>
+  <footer>
+    <b>结论一：</b>位置一旦标价，门就焊死——顶层外来者 3.73%（免费）→ <b>0.06%</b>（标价 1000‰），只差一个价格参数。<br>
+    <b>结论二：</b>免费但无限量，塔被抽空——L4 归零，底座消失。<br>
+    <b>结论三：</b>只有「免费＋限量名额＋超容淘汰」三件同时在，才有既活又稳的塔：外来者 <b class="hi" style="color:var(--gold)">6.92%</b>、底座保住 24.3%、人口 15,079。<br>
+    <b>这不是设计出来的，是 23 组实验里唯一同时满足全部判据的那一格。</b>
+  </footer>
+</div>
+
+<script>
+const TOWERS = [
+  {tag:"E0022 · S2", name:"标价塔", verd:"门焊死", cls:"dead",
+   n:16140, share:[10.2,16.0,21.2,26.8,25.7], foreign:[0,0,0,0,0.06], top:"0.06%",
+   note:"位价＝一层人全部身家。<br>又肥又死的标准金字塔——最像今天。"},
+  {tag:"E0022 · S0", name:"免费空心塔", verd:"底座消失", cls:"dead",
+   n:8250, share:[20.1,35.5,24.8,19.6,0], foreign:[0,0,0,0,3.73], top:"3.73%",
+   note:"白给通道：底层被抽干。<br>活着，但没有塔顶可站。"},
+  {tag:"E0023 · Q3", name:"限量无淘汰", verd:"底座空", cls:"cold",
+   n:11662, share:[14.5,21.7,27.1,36.7,0], foreign:[0,0,0,0,6.34], top:"6.34%",
+   note:"有活性，无代价。<br>位置坐死，最上两层挤爆。"},
+  {tag:"E0023 · Q2", name:"宽名额", verd:"倒塔", cls:"dead",
+   n:6163, share:[29.4,35.7,12.3,13.7,8.7], foreign:[0,0,0,0,12.34], top:"12.34%",
+   note:"名额一放宽，活性冲上 12%——<br>代价是人口崩 61%，塔倒过来。"},
+  {tag:"E0023 · Q1", name:"限量＋淘汰", verd:"好结局", cls:"win",
+   n:15079, share:[10.9,17.6,21.4,25.8,24.3], foreign:[0,0,0,0,6.92], top:"6.92%",
+   note:"① 免费 ② 每层每年 2 个名额<br>③ 超容者下沉一层。<br>活＋稳，唯一全过的一组。"}
+];
+
+const SPLIT = 0.36; // 每层可见高度比
+
+function drawTower(cv, d){
+  const W = cv.clientWidth, H = cv.clientHeight;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W*dpr; cv.height = H*dpr;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const maxShare = Math.max(...d.share, 1);
+  const layerH = (H - 6) / 5;
+  const alive = d.cls === "win";
+
+  for(let L=0; L<5; L++){
+    const topY = L*layerH + 3;
+    const wFrac = 0.42 + 0.58 * (d.share[L]/maxShare);
+    const bw = W * 0.94 * wFrac;
+    const x0 = (W - bw)/2;
+    const share = d.share[L];
+
+    // 层底
+    ctx.fillStyle = "rgba(255,255,255,.035)";
+    ctx.fillRect(x0, topY, bw, layerH*SPLIT*1.5);
+    ctx.strokeStyle = "rgba(255,255,255,.08)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x0+.5, topY+.5, bw-1, layerH*SPLIT*1.5-1);
+
+    // 点阵：点数正比占比，外来点用金色
+    const cols = Math.max(3, Math.floor(bw/9));
+    const rows = 3;
+    const dotN = Math.round(Math.min(1, share/38) * cols * rows);
+    const fFrac = d.foreign[L]/100;
+    let idx = 0;
+    ctx.beginPath();
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+      if(idx >= dotN) break;
+      const px = x0 + (c+0.5)*(bw/cols);
+      const py = topY + (r+0.5)*(layerH*SPLIT*1.5/rows);
+      const isF = fFrac > 0 && (Math.floor(idx*7.3) % 100) < fFrac*100;
+      ctx.fillStyle = isF ? "#d9b25f" : "#5f83b3";
+      ctx.globalAlpha = isF ? .95 : .55;
+      ctx.beginPath(); ctx.arc(px,py,2.1,0,6.283); ctx.fill();
+      idx++;
+    }
+    ctx.globalAlpha = 1;
+
+    // 空层标记
+    if(share <= 0.01){
+      ctx.fillStyle = "rgba(200,80,80,.75)";
+      ctx.font = "600 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("L"+L+"  归零", W/2, topY + layerH*SPLIT*0.9);
+    }
+  }
+
+  // 场面流动动画：向上迁移的金色点
+  if(alive){
+    const t = performance.now()/1000;
+    for(let k=0;k<3;k++){
+      const ph = (t*0.5 + k/3) % 1;
+      const y = H - 8 - ph*(H-20);
+      const x = W/2 + Math.sin((t+k)*1.7)*W*0.18;
+      ctx.beginPath();
+      ctx.arc(x, y, 2.6, 0, 6.283);
+      ctx.fillStyle = "rgba(217,178,95,"+(1-ph)*0.85+")";
+      ctx.fill();
+    }
+  }
+}
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = "";
+  TOWERS.forEach((d,i)=>{
+    const card = document.createElement('div');
+    card.className = "card" + (d.cls==="win" ? " win":"");
+    card.innerHTML = `
+      <div class="tag">${d.tag}</div>
+      <div class="name">${d.name}</div>
+      <div class="verd ${d.cls}">${d.verd}</div>
+      <canvas id="cv${i}"></canvas>
+      <div class="meta">
+        人口 <b>${d.n.toLocaleString()}</b><br>
+        顶层外来者 <span class="hi">${d.top}</span><br>
+        层份 ${d.share.map(v=>v.toFixed(1)).join(" / ")}
+        <div style="margin-top:8px;color:#8b93a3">${d.note}</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  TOWERS.forEach((d,i)=>{
+    const cv = document.getElementById("cv"+i);
+    const loop = ()=>{
+      drawTower(cv, d);
+      if(d.cls==="win") requestAnimationFrame(loop);
+    };
+    loop();
+  });
+}
+render();
+window.addEventListener('resize', render);
+</script>
+</body>
+</html>
