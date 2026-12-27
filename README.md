@@ -169,6 +169,8 @@ We would rather have ten people running one parameter each than a hundred people
 
 If you run one of these, open an issue with the run block. That is the entire contribution process.
 
+If you have never compiled anything in your life, `REPRODUCE_WITH_ANY_AI.md` contains two prompts you can paste into any chat AI: one to get the thing running and to make one prediction before seeing a number, and one to implement the pairing I left blank. One rule applies to both: **do not let the AI summarise this project for you.** Summaries keep the shape and drop the numbers, and the numbers are the only part anyone can check.
+
 ---
 
 ## 8. Build and run
