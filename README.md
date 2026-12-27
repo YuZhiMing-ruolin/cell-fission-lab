@@ -124,7 +124,7 @@ Stage 8: passing a larger share of a parent's estate to the child (the "elite ex
 
 ---
 
-## 5. What we got wrong (five times, on the record)
+## 5. What we got wrong (six times, on the record)
 
 1. **We implemented "breaking the queue" as adding a slot** instead of swapping two positions (increment vs zero-sum). The data caught it: with an empty pool, queue-jumping succeeded 1,565 times out of millions — because it was a no-op.
 2. **We built the outer frame as a force.** Phase locking jumped from 0.82 to 9.94 — impressive, and completely forced. Individuals lost their own rhythm. This is not self-organisation and we stopped calling it that.
@@ -212,7 +212,7 @@ A run of 1,000,000 ticks takes about 1 second. A full 20,000-year run takes abou
 **Yves Myn** — hypotheses, constraints, direction. The person who says "what if".
 **Ruolin** — code, runs, error-catching, readings. The thing that runs it until it breaks.
 
-The split is not branding. In nine stages, five hypotheses died in the data, and they are written above as dead. What survived is what you just read.
+The split is not branding. In nine stages, six mistakes are written above as mistakes, three claims carry their own refutation, and two of our published sentences were demoted by our own fifteen-run sweep. What survived is what could be checked.
 
 ---
 
