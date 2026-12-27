@@ -1,181 +1,178 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>五种塔，五种命 — 细胞裂变实验 E0018–E0023</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六座塔，一眼分清哪座还活着</title>
 <style>
-:root{
-  --bg:#08090c; --panel:#0f1218; --line:#1c212b; --ink:#e8e4da; --dim:#7d8899;
-  --gold:#d9b25f; --cold:#3d5f8a; --alive:#4fd1a5; --dead:#8a3f3f;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(1200px 600px at 50% -10%,#14181f 0%,#08090c 60%);color:var(--ink);
-  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;padding:28px 20px 60px}
-.wrap{max-width:1180px;margin:0 auto}
-h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:34px;letter-spacing:.06em;line-height:1.25}
-h1 em{font-style:normal;color:var(--gold)}
-.sub{color:var(--dim);font-size:14px;margin-top:10px;line-height:1.8}
-.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:22px 0 26px;opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 12px 12px;position:relative;overflow:hidden}
-.card.win{border-color:rgba(79,209,165,.55);box-shadow:0 0 0 1px rgba(79,209,165,.15),0 0 40px rgba(79,209,165,.07) inset}
-.tag{font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
-.name{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;margin:6px 0 2px}
-.verd{font-size:12px;margin-bottom:8px}
-.verd.dead{color:#c26b6b}.verd.cold{color:#6f8bb0}.verd.win{color:var(--alive)}
-canvas{display:block;width:100%;height:330px}
-.meta{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.7;border-top:1px solid var(--line);padding-top:8px}
-.meta b{color:var(--ink);font-weight:500;font-size:15px}
-.meta .hi{color:var(--gold)}
-.legend{display:flex;gap:18px;align-items:center;font-size:12px;color:var(--dim);margin:26px 0 0}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
-.d1{background:#5f83b3}.d2{background:var(--gold)}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--dim);font-size:12.5px;line-height:1.9}
-footer b{color:var(--ink)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+  :root{
+    --bg:#05070a; --panel:#0c1116; --line:#1b2530;
+    --txt:#e8f1f8; --dim:#8a9aa9; --gold:#e8c67a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(120% 90% at 50% -10%,#0d1620 0%,#05070a 62%);
+    color:var(--txt);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;padding:34px 20px 60px;}
+  .wrap{max-width:1180px;margin:0 auto}
+  .kicker{font-size:12.5px;letter-spacing:.24em;color:var(--gold)}
+  h1{font-size:clamp(28px,4.4vw,50px);line-height:1.16;margin:12px 0 10px;font-weight:800;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:#25e0a0}
+  .sub{font-size:clamp(14px,1.6vw,17.5px);color:var(--dim);max-width:880px;line-height:1.78}
+  .sub b{color:var(--txt);font-weight:600}
+  .rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent 62%);margin:26px 0 6px;opacity:.55}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(180deg,#0e151c,#0a0e13);border:1px solid var(--line);
+    border-radius:16px;padding:16px 16px 18px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--c);opacity:.95}
+  .tagrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .tag{font-size:12px;letter-spacing:.14em;color:var(--dim)}
+  .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+  .verdict{font-size:clamp(19px,2.4vw,25px);font-weight:800;margin:12px 0 4px;letter-spacing:-.01em;color:var(--c)}
+  .why{font-size:13px;color:var(--dim);line-height:1.65;min-height:64px}
+  svg{display:block;width:100%;height:auto}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+  .num i{display:block;font-size:11px;color:var(--dim);font-style:normal;letter-spacing:.06em}
+  .num b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+
+  .three{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+  .three h2{font-size:19px;margin:0 0 4px;font-weight:800}
+  .three p.t{font-size:13.5px;color:var(--dim);margin:0 0 18px;line-height:1.75}
+  .three p.t b{color:var(--txt)}
+  .bar{margin:13px 0}
+  .bar .lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);margin-bottom:5px;gap:10px}
+  .bar .track{height:15px;border-radius:8px;background:#111a22;overflow:hidden;display:flex}
+
+  .foot{margin-top:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+  @media(max-width:760px){.foot{grid-template-columns:1fr}}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .box .h{font-size:12px;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
+  .formula{font-size:clamp(15px,1.9vw,19px);font-weight:800;line-height:1.55}
+  .formula span{color:#25e0a0}
+  .box p{font-size:13px;color:var(--dim);line-height:1.8;margin:8px 0 0}
+  .box p b{color:var(--txt)}
+  .note{font-size:12px;color:#5f7280;line-height:1.8;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>同一个引擎，<em>六座塔</em>，六种命</h1>
-  <div class="sub">E0018–E0023 · 5 层立体阶梯塔 · 每拍 500 万＝1 万年 / 组 · 500 年定型，此后 9,500 年不再漂移<br>
-  点＝人。蓝＝本地出身，<span style="color:var(--gold)">金＝从下面爬上来的外来者</span>。层宽＝该层人口占比。<br>
-  顶端 L0＝塔尖，底端 L4＝塔基。</div>
-  <div class="rule"></div>
+  <div class="kicker">细胞裂变模拟 · E0023 · 500 万拍 = 1 万年</div>
+  <h1>同一套规则跑六遍，<br>只有两座塔<em>还活着</em>。</h1>
+  <p class="sub">六组只差一个数：<b>每年每层能放几个人往上走</b>（名额 2 / 3 / 4 / 6），以及"往上走"要不要钱、超容的人会不会被挤下去。
+  结果：<b>名额 2、3 活着；名额 4 立刻漏，6 直接倒过来。</b>塔不是被"往下抽水"抽空的——是上面进来的太多，中段承受不住被穿过去。</p>
+
   <div class="grid" id="grid"></div>
-  <div class="legend"><span><i class="dot d1"></i>本地出身</span><span><i class="dot d2"></i>外来（由下而上）</span><span>▲ 金色越密＝门越开</span></div>
-  <footer>
-    <b>结论一：</b>位置一旦标价，门就焊死——顶层外来者 3.73%（免费）→ <b>0.06%</b>（标价 1000‰），只差一个价格参数。<br>
-    <b>结论二：</b>免费但无限量，塔被抽空——L4 归零，底座消失；免费但无任期（Q3），底座同样归零。<br>
-    <b>结论三：</b>只有「免费＋限量名额＋超容淘汰」三件同时在，才有活着的塔：名额 2 → 外来 <b style="color:var(--gold)">6.92%</b>、底座 24.3%；名额 3 → <b style="color:var(--gold)">8.57%</b>、五层最匀。<br>
-    <b>结论四：</b>名额再放一格（4），塔立刻变沙漏——中间被掏空、人口崩 48%。<b>活的窗口只有两格宽。</b>
-  </footer>
+
+  <div class="three">
+    <h2>五层拆成三段看：其实还是"三层塔"</h2>
+    <p class="t">最优那组把塔摊开：<b>顶层约 12%、过渡带约 18%、底座三层加起来约 70%</b>。顶没尖、腰是过渡带、底宽而连续。
+    所谓"去掉中间商"，在结构上就是<b>只有底座直接桥接顶层</b>；过渡带留得住知足的人，但大多数人挤在那儿，最后死在过渡带。</p>
+    <div id="threeRows"></div>
+  </div>
+
+  <div class="foot">
+    <div class="box">
+      <div class="h">这一轮跑出来的公式</div>
+      <div class="formula">活性 = <span>名额有限</span> × <span>位置不卖</span> × <span>有人被挤下去</span></div>
+      <p>三项相乘，少一项归零：标价卖位置 → 底空；免费但无限 → 顶层焊死、底归零；容量放宽 → 淘汰一次都没触发，规则只剩纸面。</p>
+      <p>地板：<b>名额 3</b> 是这一轮最优——顶层外来 8.57%，五层占比极差 12.1 点，人口 14,248，只比名额 2 少 5.5%。</p>
+    </div>
+    <div class="box">
+      <div class="h">现实对照</div>
+      <p style="margin-top:0">现实最像哪一座？不是尖塔，也不是沙漏，是那座<b>平顶三层</b>：底座极宽、中段是过渡带、顶层窄。差别只在一点——现实里顶层位置<b>可以买</b>，所以底座正在被抽薄。</p>
+      <p>谁先占位且守得住，谁就拿到可持续能量；一旦位置能交易，后来的人就不是在爬塔，是在给塔交租。</p>
+    </div>
+  </div>
+
+  <p class="note">数据：E0023 六组（Q1–Q6），末段稳态（year ≥ 9000）年均值。<br>
+  层索引 L0＝塔尖，L4＝塔基；条宽∝该层人口占比。<br>
+  源码与 CSV：github.com/YuZhiMing-ruolin/cell-fission-lab</p>
 </div>
 
 <script>
-const TOWERS = [
-  {tag:"E0022 · S2", name:"标价塔", verd:"门焊死", cls:"dead",
-   n:16140, share:[10.2,16.0,21.2,26.8,25.7], foreign:[0.06,0,0,0,0], top:"0.06%",
-   note:"位价＝一层人全部身家。<br>又肥又死——最像今天。"},
-  {tag:"E0022 · S0", name:"免费空心塔", verd:"底座消失", cls:"dead",
-   n:8250, share:[20.1,35.5,24.8,19.6,0], foreign:[3.73,0,0,0,0], top:"3.73%",
-   note:"白给通道，底层被抽干。<br>活着，但没有塔基。"},
-  {tag:"E0023 · Q3", name:"限量·无淘汰", verd:"底座空", cls:"cold",
-   n:11662, share:[14.5,21.7,27.1,36.7,0], foreign:[6.34,0,0,0,0], top:"6.34%",
-   note:"有活性，无任期。<br>位置坐死，底座归零。"},
-  {tag:"E0023 · Q1", name:"名额 2", verd:"好结局", cls:"win",
-   n:15079, share:[10.9,17.6,21.4,25.8,24.3], foreign:[6.92,0,0,0,0], top:"6.92%",
-   note:"免费＋每层每年 2 名额<br>＋超容下沉。活且稳。"},
-  {tag:"E0023 · Q5", name:"名额 3 · 最优", verd:"最活", cls:"win",
-   n:14248, share:[11.8,18.2,22.7,23.9,23.3], foreign:[8.57,0,0,0,0], top:"8.57%",
-   note:"五层占比极差 12.1 点，史上最匀<br>（Q1 为 14.9）。活性 8.57%。"},
-  {tag:"E0023 · Q6", name:"名额 4", verd:"沙漏·塌", cls:"dead",
-   n:7398, share:[23.7,35.1,22.4,9.7,9.1], foreign:[11.63,0,0,0,0], top:"11.63%",
-   note:"活性冲到 11.63%，<br>中间被掏空，人口崩 48%。"}
+const D=[
+ {tag:"Q5 · 名额 3", verdict:"三层平顶 · 活", why:"顶 12 / 过渡 18 / 底 70，底座连续不塌，顶层还进得来新人。这一轮的最优。",
+  c:"#25e0a0", badge:"最优", n:"14,248", top:"12.1%", ext:"8.57%",
+  L:[12.1,18.0,23.2,24.0,22.8], void:false},
+ {tag:"Q1 · 名额 2", verdict:"三层平顶 · 挤但活着", why:"结构同形，但上层几乎不外流：顶层外来只有 6.92%，位置更硬、层间更悬殊。",
+  c:"#38b6ff", badge:"次优", n:"15,336", top:"11.2%", ext:"6.92%",
+  L:[11.2,17.3,21.9,25.4,24.2], void:false},
+ {tag:"Q6 · 名额 4", verdict:"中段被掏空 · 漏斗", why:"多放一格，入口流量超过中段承载力，中段被穿过，上下两端同时瘦，人口崩 48%。",
+  c:"#ff9f43", badge:"漏了", n:"7,655", top:"22.9%", ext:"11.63%",
+  L:[22.9,32.6,26.0,9.5,9.0], void:false},
+ {tag:"Q3 · 关掉淘汰", verdict:"底座归零 · 悬空", why:"上去了就没人下来，底层被抽干到 0，塔吊在半空——看着稳，其实没有地基。",
+  c:"#ff5f6d", badge:"悬空", n:"11,527", top:"14.4%", ext:"6.34%",
+  L:[14.4,21.9,27.2,36.4,0], void:true},
+ {tag:"Q4 · 容量放宽", verdict:"淘汰失效 · 断层", why:"格子容量改成 300，淘汰一次都没触发——规则写在纸上，机制没落地。",
+  c:"#c0392b", badge:"纸面", n:"11,352", top:"14.3%", ext:"7.52%",
+  L:[14.3,21.3,26.8,37.6,0], void:true},
+ {tag:"Q2 · 名额 6", verdict:"头重脚轻 · 倒挂", why:"几乎不设门槛，上面两块吃下 66%，底只剩 8.8%，三层承重变成倒过来的锥。",
+  c:"#ff4d6d", badge:"倒塔", n:"5,959", top:"29.3%", ext:"12.34%",
+  L:[29.3,37.0,12.8,12.1,8.8], void:false}
 ];
 
-const SPLIT = 0.36; // 每层可见高度比
-
-function drawTower(cv, d){
-  const W = cv.clientWidth, H = cv.clientHeight;
-  const dpr = window.devicePixelRatio || 1;
-  cv.width = W*dpr; cv.height = H*dpr;
-  const ctx = cv.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,W,H);
-  const maxShare = Math.max(...d.share, 1);
-  const layerH = (H - 6) / 5;
-  const alive = d.cls === "win";
-
-  for(let L=0; L<5; L++){
-    const topY = L*layerH + 3;
-    const wFrac = 0.42 + 0.58 * (d.share[L]/maxShare);
-    const bw = W * 0.94 * wFrac;
-    const x0 = (W - bw)/2;
-    const share = d.share[L];
-
-    // 层底
-    ctx.fillStyle = "rgba(255,255,255,.035)";
-    ctx.fillRect(x0, topY, bw, layerH*SPLIT*1.5);
-    ctx.strokeStyle = "rgba(255,255,255,.08)";
-    ctx.lineWidth = 1;
-    ctx.strokeRect(x0+.5, topY+.5, bw-1, layerH*SPLIT*1.5-1);
-
-    // 点阵：点数正比占比，外来点用金色
-    const cols = Math.max(3, Math.floor(bw/9));
-    const rows = 3;
-    const dotN = Math.round(Math.min(1, share/38) * cols * rows);
-    const fFrac = d.foreign[L]/100;
-    let idx = 0;
-    ctx.beginPath();
-    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
-      if(idx >= dotN) break;
-      const px = x0 + (c+0.5)*(bw/cols);
-      const py = topY + (r+0.5)*(layerH*SPLIT*1.5/rows);
-      const isF = fFrac > 0 && (Math.floor(idx*7.3) % 100) < fFrac*100;
-      ctx.fillStyle = isF ? "#d9b25f" : "#5f83b3";
-      ctx.globalAlpha = isF ? .95 : .55;
-      ctx.beginPath(); ctx.arc(px,py,2.1,0,6.283); ctx.fill();
-      idx++;
+const VW=320, LH=52, SC=6.6;
+function tower(o){
+  const total=LH*o.L.length, x0=VW/2;
+  let s=`<svg viewBox="0 0 ${VW} ${total+10}" preserveAspectRatio="xMidYMid meet">`;
+  o.L.forEach((v,i)=>{
+    const w=Math.max(v*SC, v===0?0:6), y=i*LH+3, h=LH-6;
+    if(v===0){
+      s+=`<rect x="${x0-w/2-26}" y="${y}" width="52" height="${h}" fill="none"
+           stroke="${o.c}" stroke-opacity=".45" stroke-dasharray="5 5" stroke-width="1.2"/>`;
+      s+=`<text x="${x0}" y="${y+h/2+4}" text-anchor="middle" font-size="12" fill="${o.c}" fill-opacity=".75">0%</text>`;
+    }else{
+      const dark = 0.55 - i*0.06;
+      s+=`<rect x="${x0-w/2}" y="${y}" width="${w}" height="${h}" rx="3"
+           fill="${o.c}" fill-opacity="${Math.max(dark,0.18).toFixed(2)}"
+           stroke="${o.c}" stroke-opacity=".55" stroke-width="1"/>`;
+      s+=`<text x="${x0}" y="${y+h/2+4}" text-anchor="middle" font-size="11.5"
+           fill="#ffffff" fill-opacity=".82">${v.toFixed(1)}%</text>`;
     }
-    ctx.globalAlpha = 1;
-
-    // 空层标记
-    if(share <= 0.01){
-      ctx.fillStyle = "rgba(200,80,80,.75)";
-      ctx.font = "600 11px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("L"+L+"  归零", W/2, topY + layerH*SPLIT*0.9);
-    }
-  }
-
-  // 场面流动动画：向上迁移的金色点
-  if(alive){
-    const t = performance.now()/1000;
-    for(let k=0;k<3;k++){
-      const ph = (t*0.5 + k/3) % 1;
-      const y = H - 8 - ph*(H-20);
-      const x = W/2 + Math.sin((t+k)*1.7)*W*0.18;
-      ctx.beginPath();
-      ctx.arc(x, y, 2.6, 0, 6.283);
-      ctx.fillStyle = "rgba(217,178,95,"+(1-ph)*0.85+")";
-      ctx.fill();
-    }
-  }
+    s+=`<text x="${VW-4}" y="${y+h/2+4}" text-anchor="end" font-size="10.5" fill="#5f7280">L${i}</text>`;
+  });
+  s+=`</svg>`;
+  return s;
 }
 
-function render(){
-  const grid = document.getElementById('grid');
-  grid.innerHTML = "";
-  TOWERS.forEach((d,i)=>{
-    const card = document.createElement('div');
-    card.className = "card" + (d.cls==="win" ? " win":"");
-    card.innerHTML = `
-      <div class="tag">${d.tag}</div>
-      <div class="name">${d.name}</div>
-      <div class="verd ${d.cls}">${d.verd}</div>
-      <canvas id="cv${i}"></canvas>
-      <div class="meta">
-        人口 <b>${d.n.toLocaleString()}</b><br>
-        顶层外来者 <span class="hi">${d.top}</span><br>
-        层份 ${d.share.map(v=>v.toFixed(1)).join(" / ")}
-        <div style="margin-top:8px;color:#8b93a3">${d.note}</div>
-      </div>`;
-    grid.appendChild(card);
-  });
-  TOWERS.forEach((d,i)=>{
-    const cv = document.getElementById("cv"+i);
-    const loop = ()=>{
-      drawTower(cv, d);
-      if(d.cls==="win") requestAnimationFrame(loop);
-    };
-    loop();
-  });
-}
-render();
-window.addEventListener('resize', render);
+const g=document.getElementById('grid');
+D.forEach(o=>{
+  const el=document.createElement('div');
+  el.className='card'; el.style.setProperty('--c',o.c);
+  el.innerHTML=`<div class="tagrow"><span class="tag">${o.tag}</span><span class="badge">${o.badge}</span></div>
+    <div style="margin-top:4px">${tower(o)}</div>
+    <div class="verdict">${o.verdict}</div>
+    <div class="why">${o.why}</div>
+    <div class="nums">
+      <div class="num"><i>人口</i><b>${o.n}</b></div>
+      <div class="num"><i>顶层占比</i><b>${o.top}</b></div>
+      <div class="num"><i>顶层外来</i><b>${o.ext}</b></div>
+    </div>`;
+  g.appendChild(el);
+});
+
+const three=[
+ {k:"Q5 名额3", a:12.1, b:18.0, c:69.9, note:"顶没尖、底摊平 —— 活"},
+ {k:"Q1 名额2", a:11.2, b:17.3, c:71.5, note:"同形、更硬 —— 活"},
+ {k:"Q6 名额4", a:22.9, b:32.6, c:44.5, note:"中段粗、两端瘦 —— 漏斗"},
+ {k:"Q2 名额6", a:29.3, b:37.0, c:33.7, note:"上两块吃掉三分之二 —— 倒挂"}
+];
+const tr=document.getElementById('threeRows');
+three.forEach(o=>{
+  tr.insertAdjacentHTML('beforeend',`
+   <div class="bar">
+     <div class="lab"><span>${o.k}　<span style="color:#7d8b98">${o.note}</span></span>
+     <span style="font-variant-numeric:tabular-nums">${o.a}% / ${o.b}% / ${o.c}%</span></div>
+     <div class="track">
+       <div style="width:${o.a}%;background:#25e0a0"></div>
+       <div style="width:${o.b}%;background:#38b6ff"></div>
+       <div style="width:${o.c}%;background:#e8c67a"></div>
+     </div>
+   </div>`);
+});
 </script>
 </body>
 </html>
