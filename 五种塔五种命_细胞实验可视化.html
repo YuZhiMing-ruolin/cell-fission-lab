@@ -45,6 +45,13 @@
   .bar{margin:13px 0}
   .bar .lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);margin-bottom:5px;gap:10px}
   .bar .track{height:15px;border-radius:8px;background:#111a22;overflow:hidden;display:flex}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.grid3{grid-template-columns:1fr}}
+  .big{background:#0a0f14;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .big b{display:block;font-size:clamp(26px,3.4vw,40px);color:#25e0a0;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:-.02em}
+  .big b.red{color:#ff5f6d} .big b.gold{color:#e8c67a}
+  .big span{display:block;margin-top:5px;font-size:13px;color:var(--txt);line-height:1.5}
+  .big i{display:block;margin-top:9px;font-size:12px;color:var(--dim);font-style:normal;line-height:1.65}
 
   .foot{margin-top:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
   @media(max-width:760px){.foot{grid-template-columns:1fr}}
@@ -71,6 +78,22 @@
     <p class="t">最优那组把塔摊开：<b>顶层约 12%、过渡带约 18%、底座三层加起来约 70%</b>。顶没尖、腰是过渡带、底宽而连续。
     所谓"去掉中间商"，在结构上就是<b>只有底座直接桥接顶层</b>；过渡带留得住知足的人，但大多数人挤在那儿，最后死在过渡带。</p>
     <div id="threeRows"></div>
+  </div>
+
+  <div class="three" style="margin-top:18px">
+    <h2>三个硬指标：活性不是感觉，是 0.62%</h2>
+    <p class="t">E0024 只加计量、不动机制。同一套最优配置（名额 3、位置不卖、有淘汰），把每个人一辈子追到底，
+    问三件事：<b>底层的人能不能到顶、过渡带留人多久、人最后死在哪一层</b>。</p>
+    <div class="grid3">
+      <div class="big"><b>0.62%</b><span>底层出身的人，死时能站在塔顶的比例</span>
+        <i>147,696 个生在 L4 的人里，920 个死时在 L0。换成一万人：62 个登顶。</i></div>
+      <div class="big"><b class="gold">31.7 年</b><span>过渡带（L1）平均停留</span>
+        <i>死在 L1 的 376,494 人，成功走出去的只有 34,106 人 —— 11 比 1。黄金工作期全耗在这一层。</i></div>
+      <div class="big"><b class="red">93%</b><span>死在自己出生的那一层</span>
+        <i>1,486,768 次死亡里，1,381,976 次没换过层。层是牢笼，不是阶梯。</i></div>
+    </div>
+    <p class="t" style="margin:14px 0 0">对照：名额收到 1 → 登顶 0.45%、在 L1 只停留 14 年（人根本进不来）；名额放到 5 → 登顶 0.39%、塔顶"底座出身"直接归零，人口崩到 6,237。
+    <b>名额调大不是让路更宽，是把中间掏空。</b></p>
   </div>
 
   <div class="foot">
